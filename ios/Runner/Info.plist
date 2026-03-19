@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- ios/Runner/Info.plist -->
+<plist version="1.0">
+<dict>
+    <!-- ─── App Identity ─────────────────────────────────────────── -->
+    <key>CFBundleName</key>
+    <string>SocialConnect</string>
+    <key>CFBundleDisplayName</key>
+    <string>SocialConnect</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleVersion</key>
+    <string>$(FLUTTER_BUILD_NUMBER)</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(FLUTTER_BUILD_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleSignature</key>
+    <string>????</string>
+
+    <!-- ─── Orientation ───────────────────────────────────────────── -->
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+
+    <!-- ─── Permission Usage Descriptions ────────────────────────── -->
+    <key>NSCameraUsageDescription</key>
+    <string>SocialConnect needs camera access to capture photos and videos for your media vault.</string>
+
+    <key>NSMicrophoneUsageDescription</key>
+    <string>SocialConnect needs microphone access to record audio with your videos.</string>
+
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>SocialConnect needs access to your photo library to import media into your vault.</string>
+
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>SocialConnect needs permission to save photos and videos to your library.</string>
+
+    <!-- ─── Deep Link (OAuth2 callback) ──────────────────────────── -->
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>socialconnect</string>
+            </array>
+            <key>CFBundleURLName</key>
+            <string>com.yourcompany.socialconnect</string>
+        </dict>
+    </array>
+
+    <!-- ─── Network (allow local dev Odoo) ───────────────────────── -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <!-- Remove this block in production and use HTTPS -->
+        <key>NSAllowsArbitraryLoads</key>
+        <true/>
+    </dict>
+
+    <!-- ─── Flutter ───────────────────────────────────────────────── -->
+    <key>UIMainStoryboardFile</key>
+    <string>Main</string>
+    <key>UILaunchStoryboardName</key>
+    <string>LaunchScreen</string>
+</dict>
+</plist>

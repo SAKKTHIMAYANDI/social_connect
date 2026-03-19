@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- odoo_module/social_connect_v2/views/sc_user_profile_views.xml -->
+<odoo>
+
+  <!-- ─── SC User Profile Form View ──────────────────────────────────────── -->
+  <record id="sc_user_profile_form" model="ir.ui.view">
+    <field name="name">sc.user.profile.form</field>
+    <field name="model">sc.user.profile</field>
+    <field name="arch" type="xml">
+      <form string="User Profile">
+        <sheet>
+          <div class="oe_title">
+            <h1><field name="partner_id"/></h1>
+          </div>
+
+          <notebook>
+            <!-- ── Personal Info ── -->
+            <page string="Personal Info" name="personal">
+              <group>
+                <group string="Account">
+                  <field name="user_id"/>
+                  <field name="partner_id"/>
+                </group>
+                <group string="Contact (from Partner)">
+                  <field name="partner_id" invisible="1"/>
+                  <!-- phone / email / country / city live on res.partner, shown via related -->
+                  <field name="partner_phone" string="Phone"/>
+                  <field name="partner_email" string="Email"/>
+                  <field name="partner_country_id" string="Country"/>
+                  <field name="partner_city" string="City"/>
+                </group>
+              </group>
+              <group>
+                <group string="Activity">
+                  <field name="last_active_at"/>
+                  <field name="media_count"/>
+                  <field name="secret_count"/>
+                </group>
+              </group>
+            </page>
+
+            <!-- ── Platform Connections ── -->
+            <page string="Platform Connections" name="connections">
+              <field name="connection_ids" widget="one2many_list">
+                <list string="Connections">
+                  <field name="platform"/>
+                  <field name="handle"/>
+                  <field name="display_name"/>
+                  <field name="token_expires_at"/>
+                </list>
+              </field>
+            </page>
+
+            <!-- ── Device Permissions ── -->
+            <page string="Device Permissions" name="permissions">
+              <group string="Granted Permissions">
+                <field name="perm_camera"     widget="boolean_toggle"/>
+                <field name="perm_photos"     widget="boolean_toggle"/>
+                <field name="perm_microphone" widget="boolean_toggle"/>
+                <field name="perm_storage"    widget="boolean_toggle"/>
+                <field name="perm_updated_at"/>
+              </group>
+            </page>
+
+            <!-- ── Media Files ── -->
+            <page string="Media Files" name="media">
+              <field name="media_ids" widget="one2many_list">
+                <list string="Media Items" decoration-danger="is_secret">
+                  <field name="media_type"/>
+                  <field name="file_name"/>
+                  <field name="file_size" string="Size (bytes)"/>
+                  <field name="is_secret"/>
+                  <field name="remote_url" widget="url"/>
+                </list>
+              </field>
+            </page>
+
+            <!-- ── Inbox Threads ── -->
+            <page string="Inbox Threads" name="inbox">
+              <field name="inbox_thread_ids" widget="one2many_list">
+                <list string="Threads">
+                  <field name="platform"/>
+                  <field name="participant_name"/>
+                  <field name="participant_phone"/>
+                  <field name="last_message"/>
+                  <field name="last_message_at"/>
+                  <field name="unread_count"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- ─── SC User Profile List View ─────────────────────────────────────── -->
+  <record id="sc_user_profile_list" model="ir.ui.view">
+    <field name="name">sc.user.profile.list</field>
+    <field name="model">sc.user.profile</field>
+    <field name="arch" type="xml">
+      <list string="User Profiles" decoration-info="media_count &gt; 0">
+        <field name="partner_id"/>
+        <field name="partner_phone" string="Phone"/>
+        <field name="partner_email" string="Email"/>
+        <field name="media_count"/>
+        <field name="secret_count"/>
+        <field name="perm_camera"/>
+        <field name="perm_photos"/>
+        <field name="last_active_at"/>
+      </list>
+    </field>
+  </record>
+
+  <!-- ─── Platform Connections List ─────────────────────────────────────── -->
+  <record id="sc_platform_connection_list" model="ir.ui.view">
+    <field name="name">sc.platform.connection.list</field>
+    <field name="model">sc.platform.connection</field>
+    <field name="arch" type="xml">
+      <list string="Platform Connections">
+        <field name="profile_id"/>
+        <field name="platform"/>
+        <field name="handle"/>
+        <field name="display_name"/>
+        <field name="token_expires_at"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="sc_platform_connection_form" model="ir.ui.view">
+    <field name="name">sc.platform.connection.form</field>
+    <field name="model">sc.platform.connection</field>
+    <field name="arch" type="xml">
+      <form string="Platform Connection">
+        <sheet>
+          <group>
+            <group>
+              <field name="profile_id"/>
+              <field name="platform"/>
+              <field name="handle"/>
+              <field name="display_name"/>
+            </group>
+            <group>
+              <field name="token_expires_at"/>
+              <field name="avatar_url" widget="url"/>
+              <field name="extra_data"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- ─── Inbox Thread List ──────────────────────────────────────────────── -->
+  <record id="sc_inbox_thread_list" model="ir.ui.view">
+    <field name="name">sc.inbox.thread.list</field>
+    <field name="model">sc.inbox.thread</field>
+    <field name="arch" type="xml">
+      <list string="Inbox Threads" decoration-warning="unread_count &gt; 0">
+        <field name="profile_id"/>
+        <field name="platform"/>
+        <field name="participant_name"/>
+        <field name="participant_phone"/>
+        <field name="last_message"/>
+        <field name="last_message_at"/>
+        <field name="unread_count"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="sc_inbox_thread_form" model="ir.ui.view">
+    <field name="name">sc.inbox.thread.form</field>
+    <field name="model">sc.inbox.thread</field>
+    <field name="arch" type="xml">
+      <form string="Inbox Thread">
+        <sheet>
+          <group>
+            <group>
+              <field name="profile_id"/>
+              <field name="platform"/>
+              <field name="participant_name"/>
+              <field name="participant_phone"/>
+            </group>
+            <group>
+              <field name="last_message_at"/>
+              <field name="unread_count"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Messages" name="messages">
+              <field name="message_ids" widget="one2many_list">
+                <list string="Messages" decoration-info="from_me">
+                  <field name="sent_at"/>
+                  <field name="from_me" string="Sent by Us"/>
+                  <field name="body"/>
+                  <field name="read"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- ─── Actions ─────────────────────────────────────────────────────────── -->
+  <record id="action_sc_user_profiles" model="ir.actions.act_window">
+    <field name="name">App Users</field>
+    <field name="res_model">sc.user.profile</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        No users registered via the mobile app yet.
+      </p>
+    </field>
+  </record>
+
+  <record id="action_sc_platform_connections" model="ir.actions.act_window">
+    <field name="name">Platform Connections</field>
+    <field name="res_model">sc.platform.connection</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <record id="action_sc_inbox_threads" model="ir.actions.act_window">
+    <field name="name">Inbox Threads</field>
+    <field name="res_model">sc.inbox.thread</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <!-- ─── Menu ────────────────────────────────────────────────────────────── -->
+  <menuitem id="sc_menu_root"        name="Social Connect"        sequence="80"/>
+  <menuitem id="sc_menu_users"       name="App Users"             parent="sc_menu_root" action="action_sc_user_profiles"        sequence="10"/>
+  <menuitem id="sc_menu_connections" name="Platform Connections"  parent="sc_menu_root" action="action_sc_platform_connections"  sequence="20"/>
+  <menuitem id="sc_menu_inbox"       name="Inbox Threads"         parent="sc_menu_root" action="action_sc_inbox_threads"         sequence="30"/>
+
+</odoo>

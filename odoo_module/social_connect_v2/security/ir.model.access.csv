@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+sc_user_profile_user,sc.user.profile user,model_sc_user_profile,base.group_user,1,1,1,0
+sc_user_profile_admin,sc.user.profile admin,model_sc_user_profile,base.group_system,1,1,1,1
+sc_media_item_user,sc.media.item user,model_sc_media_item,base.group_user,1,1,1,1
+sc_media_item_admin,sc.media.item admin,model_sc_media_item,base.group_system,1,1,1,1
+sc_platform_connection_user,sc.platform.connection user,model_sc_platform_connection,base.group_user,1,1,1,1
+sc_platform_connection_admin,sc.platform.connection admin,model_sc_platform_connection,base.group_system,1,1,1,1
+sc_inbox_thread_user,sc.inbox.thread user,model_sc_inbox_thread,base.group_user,1,1,1,1
+sc_inbox_thread_admin,sc.inbox.thread admin,model_sc_inbox_thread,base.group_system,1,1,1,1
+sc_inbox_message_user,sc.inbox.message user,model_sc_inbox_message,base.group_user,1,1,1,1
+sc_inbox_message_admin,sc.inbox.message admin,model_sc_inbox_message,base.group_system,1,1,1,1
